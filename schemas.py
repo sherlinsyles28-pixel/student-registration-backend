@@ -5,7 +5,7 @@ from typing import Literal
 
 
 class StudentCreate(BaseModel):
-    first_name: str = Field(min_length=2, max_length=100)
+    first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
     email: EmailStr
     mobile: str = Field(pattern=r"^[6-9]\d{9}$")
