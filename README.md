@@ -3,6 +3,7 @@
 A backend API for managing student registrations, developed using **FastAPI** and **PostgreSQL**.
 
 ## Technologies Used
+
 - Python
 - FastAPI
 - PostgreSQL
@@ -10,6 +11,7 @@ A backend API for managing student registrations, developed using **FastAPI** an
 - Pydantic
 
 ## Features
+
 - Register new students
 - Retrieve registered students
 - Validate student information
@@ -18,6 +20,7 @@ A backend API for managing student registrations, developed using **FastAPI** an
 - Interactive API documentation using Swagger UI
 
 ## Project Structure
+
 ```text
 backend/
 ├── main.py
@@ -32,19 +35,24 @@ backend/
 ## Setup Instructions
 
 1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install dependencies:
 
-```bash
-pip install -r requirements.txt
-```
+2. Navigate to the backend folder.
 
-4. Create a `.env` file using `.env.example` and configure your PostgreSQL database URL.
-5. Start the server:
+3. Create and activate a Python virtual environment.
 
-```bash
-uvicorn main:app --reload
-```
+4. Install the dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Create a `.env` file using `.env.example` and configure your PostgreSQL database URL.
+
+6. Start the server:
+
+   ```bash
+   uvicorn main:app --reload
+   ```
 
 ## API Endpoints
 
@@ -52,13 +60,14 @@ uvicorn main:app --reload
 |---|---|---|
 | GET | `/` | Check API status |
 | POST | `/api/students` | Register a student |
-| GET | `/api/students` | Retrieve students |
+| GET | `/api/students` | Retrieve registered students |
 
 ## API Documentation
 
-After starting the server, visit:
+After starting the server, visit the following URL to access the interactive Swagger documentation:
 
 `http://127.0.0.1:8000/docs`
 
 ## Author
+
 Sherlin S R
