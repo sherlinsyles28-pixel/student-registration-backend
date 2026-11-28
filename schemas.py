@@ -1,5 +1,4 @@
-
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from datetime import date
 from typing import Literal
 
@@ -16,3 +15,16 @@ class StudentCreate(BaseModel):
     city: str = Field(min_length=2)
     state: str = Field(min_length=2)
     pincode: str = Field(pattern=r"^\d{6}$")
+
+    @field_validator("date_of_birth")
+    @classmethod
+    def validate_age(cls, dob: date):
+        today = date.today()
+        age = today.year - dob.year - (
+            (today.month, today.day) < (dob.month, dob.day)
+        )
+
+        if age < 5:
+            raise ValueError("Student must be at least 5 years old")
+
+        return dob
